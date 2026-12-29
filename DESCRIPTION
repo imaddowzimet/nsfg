@@ -1,12 +1,25 @@
 Package: nsfg
-Title: What the Package Does (One Line, Title Case)
+Title: Easy access to data from the most recent years of the National Survey of Family Growth (NSFG)
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Isaac", "Maddow-Zimet", , "imaddowzimet@gmail.com", role = c("aut", "cre"))
+Description: This package simplifies the process of downloading and adding metadata to recent data releases of the NSFG.
+             NCHS currently makes NSFG data files post-2022 available as SAS files or CSV; these do not include value labels 
+              however. This package takes scraped information from published NSFG codebooks and applies them
+             using the labelled package; it can also pool the 2022-2023 and 2023-2025 data and apply the correct weight correction.
+             PLEASE NOTE THAT THIS PACKAGE IS UNOFFICIAL AND UNAFFILIATED WITH NCHS.
 License: MIT + file LICENSE
 URL: https://github.com/imaddowzimet/nsfg, imaddowzimet.github.io/nsfg
 BugReports: https://github.com/imaddowzimet/nsfg/issues
 Config/roxygen2/version: 8.1.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Depends: 
+    R (>= 3.5)
+LazyData: true
+Imports: 
+    dplyr,
+    haven,
+    labelled,
+    stringr,
+    tidyr
