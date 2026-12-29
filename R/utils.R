@@ -59,9 +59,8 @@ label_NSFG <- function(
   year_data = c("2022-2023", "2024-2025"),
   type_data = c("MALE", "FEMALE", "PREGNANCY")
 ) {
-  data(NSFG_metadata, envir = environment())
   temp <- download_nsfg(year = year_data, type = type_data)
-  value_labels <- NSFG_metadata |>
+  value_labels <- nsfg::NSFG_metadata |>
     dplyr::filter(
       year == year_data &
         type == stringr::str_to_sentence(type_data)
