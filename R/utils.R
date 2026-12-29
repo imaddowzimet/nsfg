@@ -68,7 +68,7 @@ label_NSFG <- function(
     ) |>
     tidyr::unnest(cols = c(table)) |>
     dplyr::select(varname, name, value) |>
-    dplyr::mutate(value = as.numeric(value)) |>
+    dplyr::mutate(value = suppressWarnings(as.numeric(value))) |>
     dplyr::filter(value != "Total" & !is.na(name) & !is.na(value)) |>
     labelled::dictionary_to_value_labels(
       names_from = varname,
